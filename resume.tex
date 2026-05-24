@@ -18,8 +18,6 @@
 \usepackage{fancyhdr}
 \usepackage[english]{babel}
 \usepackage{tabularx}
-\input{glyphtounicode}
-
 
 %----------FONT OPTIONS----------
 % sans-serif
@@ -27,6 +25,7 @@
 % \usepackage[sfdefault]{roboto}
 % \usepackage[sfdefault]{noto-sans}
 % \usepackage[default]{sourcesanspro}
+% \usepackage[sfdefault]{inter}
 
 % serif
 % \usepackage{CormorantGaramond}
@@ -56,24 +55,25 @@
 \titleformat{\section}{
   \vspace{-4pt}\scshape\raggedright\large
 }{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
-
 % Ensure that generate pdf is machine readable/ATS parsable
+\input{glyphtounicode}
 \pdfgentounicode=1
+\usepackage[utf8]{inputenc}
 
 %-------------------------
 % Custom commands
 \newcommand{\resumeItem}[1]{
   \item\small{
-    {#1 \vspace{-2pt}}
+    {#1 \vspace{2pt}}
   }
 }
 
 \newcommand{\resumeSubheading}[4]{
-  \vspace{-2pt}\item
+  \vspace{0pt}\item
     \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
-      \textbf{#1} & #2 \\
-      \textit{\small#3} & \textit{\small #4} \\
-    \end{tabular*}\vspace{-7pt}
+      {\textbf{#1}} & {#2} \\ 
+      {\small#3} & \textit{\small #4}\\
+    \end{tabular*}\vspace{-5pt}
 }
 
 \newcommand{\resumeSubSubheading}[2]{
@@ -83,10 +83,10 @@
     \end{tabular*}\vspace{-7pt}
 }
 
-\newcommand{\resumeProjectHeading}[2]{
+\newcommand{\resumeProjectHeading}[1]{
     \item
     \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
-      \small#1 & #2 \\
+      \small#1
     \end{tabular*}\vspace{-7pt}
 }
 
@@ -98,113 +98,145 @@
 \newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
 \newcommand{\resumeItemListStart}{\begin{itemize}}
 \newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
-
+\newcommand{\sectionpadding}{\vspace{10pt}}
 %-------------------------------------------
 %%%%%%  RESUME STARTS HERE  %%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 
 \begin{document}
 
-%----------HEADING----------
+% HEADING
 % \begin{tabular*}{\textwidth}{l@{\extracolsep{\fill}}r}
 %   \textbf{\href{http://sourabhbajaj.com/}{\Large Sourabh Bajaj}} & Email : \href{mailto:sourabh@sourabhbajaj.com}{sourabh@sourabhbajaj.com}\\
 %   \href{http://sourabhbajaj.com/}{http://www.sourabhbajaj.com} & Mobile : +1-123-456-7890 \\
 % \end{tabular*}
 
 \begin{center}
-    \textbf{\Huge \scshape Roy Dey} \\ \vspace{1pt}
-    \small \href{https://roydey.com}{\underline{roydey.com}} $|$ \href{mailto:roydey10@gmail.com}{\underline{roydey10@gmail.com}} $|$ 
-    \href{https://linkedin.com/in/roydey}{\underline{linkedin.com/in/roydey}} $|$
-    \href{https://github.com/rdey0}{\underline{github.com/rdey0}}
+    \textbf{\Huge \scshape Roy Dey} \\ \vspace{5pt}
+    \small {San Jose, CA} $|$ \href{https://roydey.com}{\underline{roydey.com}} $|$ 
+    \href{https://linkedin.com/in/roydey}{\underline{linkedin.com/in/roydey}}$|$ 
+    \href{https://github.com/rdey0}{\underline{github.com/rdey0}}  $|$ \href{mailto:roydey10@gmail.com}{\underline{roydey10@gmail.com}}
 \end{center}
 
-%
-%-----------PROGRAMMING SKILLS-----------
+
+% WORK EXPERIENCE
+\section{{Experience}}
+  \resumeSubHeadingListStart
+
+    % -----------Multiple Positions Heading-----------
+    %    \resumeSubSubheading
+    %     {Software Engineer I}{Oct 2014 - Sep 2016}
+    %     \resumeItemListStart
+    %        \resumeItem{Apache Beam}
+    %          {Apache Beam is a unified model for defining both batch and streaming data-parallel processing pipelines}
+    %     \resumeItemListEnd
+    %    \resumeSubHeadingListEnd
+    %-------------------------------------------
+
+    \resumeSubheading
+      {{Founder \& Full Stack Software Engineer} \textcolor{white}{$|$}}{06/2024 -- Present}
+      {\emph{First Drafts}}{San Jose, CA}
+      \resumeItemListStart
+        \resumeItem{
+            Engineered a real-time document streaming API and rich text editor with NextJS, FastAPI, and AWS S3, reducing litigation document drafting time by 80\% and enabling attorneys to upload case files, receive AI-generated drafts via server-sent events, and iteratively refine documents through AI-integrated chat.
+        }
+        \resumeItem{
+            Drove a 13\% monthly revenue increase by architecting a full-stack A/B testing framework using Webflow, Google Analytics, PostgreSQL, and Stripe to systematically validate pricing strategies while coordinating user cohort assignment and pricing logic across the website, web-app, backend, and billing integrations.
+        }
+        \resumeItem{
+            Enabled rapid scaling from \$0 to \$100K ARR in 6 months by integrating Stripe, Auth0, and SendGrid into a cohesive microservices-style architecture, reducing time-to-market for critical business features.
+        }
+        \resumeItem{
+            Accelerated feature feedback loop by implementing beta testing infrastructure, enabling controlled rollout to select user cohorts for stability validation and behavior analysis prior to general availability.
+        }
+        \resumeItem{
+            Reduced DevOps and deployment overhead by automating testing with Pytest and Playwright, and release workflows with GitHub Actions, allowing the team to confidently ship updates with zero downtime.
+        }
+        
+      \resumeItemListEnd
+      
+    \resumeSubheading
+      {{Full Stack Software Engineer} \textcolor{white}{$|$}}{03/2021 -- 09/2022}
+      {\emph{Silq}}{San Jose, CA}
+      \resumeItemListStart
+        \resumeItem{
+            Owned the end-to-end development of a purchase order system managing $>$\$5M in annual inventory, from architecting scalable PostgreSQL schemas and GraphQL (Graphene) mutations to implementing interactive NextJS dashboards that allow clients to track complex order details and granular line-item specifications.
+        }
+        \resumeItem{
+            Built critical services for an event-driven freight quoting engine using Python, Django, PostgreSQL, and Kafka, accelerating quote turnaround time from manual processing by implementing asynchronous Pub/Sub communication and ensuring data consistency across distributed calculation microservices.
+        }
+        \resumeItem{
+            Enhanced the workflow of international factory QA operations by developing a React Native mobile application, replacing error-prone legacy paper forms with standardized digital workflows that feature seamless, secure AWS S3 media synchronization for real-time inspection data.
+        }
+        \resumeItem{
+            Accelerated financial reporting and internal operations from taking days to minutes by developing custom Metabase analytics dashboards and Retool workflows, providing executive leadership with real-time visualizations of business-critical KPIs and replacing manual data aggregation tasks.
+        }
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {{Software Engineer Intern} \textcolor{white}{$|$}}{06/2019 -- 07/2020}
+      {\emph{University of California Davis}}{Davis, CA}
+      \resumeItemListStart
+        \resumeItem{
+            Modernized the e-commerce frontend using Angular and Bootstrap, boosting user engagement by 12\% by implementing fully responsive mobile design patterns and optimizing cross-device UI performance.
+        }
+        \resumeItem{
+            Engineered a custom e-assessment platform using Angular and MySQL, saving university staff 2+ hours/week and eliminating vendor costs by building a scalable, URL-based quiz system.
+        }
+    \resumeItemListEnd
+  \resumeSubHeadingListEnd
+
+% PROJECTS
+% \section{Projects}
+%     \resumeSubHeadingListStart
+%         \resumeProjectHeading
+%           {\textbf{Raphunt} $|$ \emph{React, JavaScript, Reddit API} $|$ {\href{https://rdey0.github.io/raphunt/} {\underline{rdey0.github.io/raphunt/}}}} 
+%           \resumeItemListStart
+%             \resumeItem{Developed a web application to gather and display links to hip-hop songs released in the past week.}
+%             \resumeItem{Utilized Reddit API and RegEx to gather popularity metrics and song information.}
+%             \resumeItem{Ranked songs based on user sentiment using calculations involving post karma, time, and engagement.}
+%           \resumeItemListEnd
+          
+%         \resumeProjectHeading
+%           {\textbf{Jot} $|$ \emph{React, TypeScript, Golang, PostgreSQL} $|$ {\href{https://jot-note-app.github.io/Client/} {\underline{jot-note-app.github.io/Client/}}}}
+%           \resumeItemListStart
+%             \resumeItem{Built a user-friendly note-taking and journaling web application, prioritizing economy of action.}
+%             \resumeItem{Hosted dockerized backed with AWS Elastic Beanstalk and automated CI/CD pipelines with Github Actions.}
+%             \resumeItem{Leveraged Gorilla sessions for secure session management and PostgreSQL tsvector for full text search.}
+%           \resumeItemListEnd
+          
+%         \resumeProjectHeading
+%               {\textbf{Restock Bot} $|$ \emph{NodeJS, JavaScript, Puppeteer} $|$ {\href{https://github.com/rdey0/restock-bot} {\underline{github.com/rdey0/restock-bot}}}}
+%               \resumeItemListStart
+%                 \resumeItem{Created a web scraping tool to send email notifications when desired items are restocked.}
+%                 \resumeItem{Implemented asynchronous web scraping and detected restock indicators with Puppeteer and JQuery.}
+%                 \resumeItem{Facilitated email notifications by using Nodemailer to create periodic email jobs.}
+%               \resumeItemListEnd
+      
+%     \resumeSubHeadingListEnd
+
+% TECHNICAL SKILLS
 \section{Technical Skills}
  \begin{itemize}[leftmargin=0.15in, label={}]
     \small{\item{
-     \textbf{Languages}{: Python, JavaScript, C++, ReScript, HTML, CSS, Go, SQL,} \\
-     \textbf{Frameworks}{: React, Django, Graphene, GraphQL, GQLGen, Gorm, PostgreSQL, Bootstrap, AngularJS, NodeJS} \\
-     \textbf{Developer Tools}{: Git, Docker, Amazon Web Server, Retool} \\
+     \textbf{Languages}{
+        : Python, TypeScript, JavaScript, HTML, CSS, GraphQL, SQL
+        } \\
+     \textbf{Frameworks}{
+        : FastAPI, Django, NextJS, React, React Native, Graphene
+     } \\
+     \textbf{Technologies}{: Git, Docker, PostgreSQL, Redis, AWS EC2, AWS ELB, AWS S3, AWS Elasticache} \\
     }}
  \end{itemize}
 
-
-%-----------EXPERIENCE-----------
-\section{Experience}
-  \resumeSubHeadingListStart
-
-    \resumeSubheading
-      {Software Engineer}{March 2021 -- Sep. 2022}
-      {SILQ}{San Jose, CA}
-      \resumeItemListStart
-        \resumeItem{Led implementation of purchase order system in Django, Graphene, and React to digitize itemized goods.}
-        \resumeItem{Developed a quoting system using Django and Graphene to deliver accurate freighting quotes within 2 days, and replace the manual parsing and quote calculation of freighted goods.}
-        \resumeItem{Built robust management UIs using React, allowing clients to monitor the progress of projects and shipments.}
-        \resumeItem{Developed a React Native mobile app to improve efficiency of factory QA processes and simplify inspections.}
-        \resumeItem{Built Internal dashboards and workflows using Retool to track critical metrics and record operations data.}
-      \resumeItemListEnd
-      
-% -----------Multiple Positions Heading-----------
-%    \resumeSubSubheading
-%     {Software Engineer I}{Oct 2014 - Sep 2016}
-%     \resumeItemListStart
-%        \resumeItem{Apache Beam}
-%          {Apache Beam is a unified model for defining both batch and streaming data-parallel processing pipelines}
-%     \resumeItemListEnd
-%    \resumeSubHeadingListEnd
-%-------------------------------------------
-
-    \resumeSubheading
-      {Application Developer}{July 2019 -- June 2020}
-      {University of California, Davis}{Davis, CA}
-      \resumeItemListStart
-        \resumeItem{Renovated UC Davis software ecommerce website to improve user experience and mobile support.}
-        \resumeItem{Built testing platform using Angular, Bootstrap, and SQL, allowing university staff to create and administer tests with automated tools, saving 2+ hours of manual labor per week and replacing expensive vendor solutions.}
-        \resumeItem{Developed robust search tools for staff to easily track software licenses, replacing manual spreadsheet lookup.}
-        \resumeItem{Rapidly prototyped features to help university management determine future changes to web properties.}
-    \resumeItemListEnd
-
-
-
-  \resumeSubHeadingListEnd
-
-
-%-----------PROJECTS-----------
-\section{Projects}
-    \resumeSubHeadingListStart
-        \resumeProjectHeading
-              {\textbf{Restock Bot} $|$ \emph{NodeJS, JavaScript, Puppeteer}}{June 2020 -- Present}
-              \resumeItemListStart
-                \resumeItem{Developed a simple web scraping tool to send email notifications when desired items are restocked.}
-                \resumeItem{Implemented asynchronous web scraping with Puppeteer}
-                \resumeItem{Implemented email notification system with Nodemailer}
-              \resumeItemListEnd
-      \resumeProjectHeading
-          {\textbf{Connect 4 AI} $|$ \emph{React, JavaScript}}{June 2020 -- Present}
-          \resumeItemListStart
-            \resumeItem{Developed a web application which pits players against an AI controlled opponent.}
-            \resumeItem{Wrote AI algorithms}
-            \resumeItem{Visualized GitHub data to show collaboration}
-            \resumeItem{Used Celery and Redis for asynchronous tasks}
-          \resumeItemListEnd
-      \resumeProjectHeading
-          {\textbf{Raphunt} $|$ \emph{React, JavaScript, Reddit API}}{May 2018 -- May 2020}
-          \resumeItemListStart
-            \resumeItem{Developed a Minecraft server plugin to entertain kids during free time for a previous job}
-            \resumeItem{Published plugin to websites gaining 2K+ downloads and an average 4.5/5-star review}
-            \resumeItem{Implemented continuous delivery using TravisCI to build the plugin upon new a release}
-            \resumeItem{Collaborated with Minecraft server administrators to suggest features and get feedback about the plugin}
-          \resumeItemListEnd
-    \resumeSubHeadingListEnd
-
-%-----------EDUCATION-----------
+% EDUCATION
 \section{Education}
   \resumeSubHeadingListStart
-    \resumeSubheading
-      {University of California, Davis}{Nov. 2016 -- June 2020}
-      {Bachelor of Arts in Computer Science}{Davis, CA}
+ \resumeSubheading
+      {University of California Davis}{11/2016 -- 06/2020}
+      {B.S. Computer Science; GPA: 3.4} {Davis, CA}
   \resumeSubHeadingListEnd
+
 
 
 
